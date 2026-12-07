@@ -1,0 +1,104 @@
+media:
+  - name: gonzalo
+    label: Fotos de Gonzalo
+    input: public/images/gonzalo
+    output: /images/gonzalo
+    extensions: [jpg, jpeg, png, webp, svg]
+
+content:
+  - name: columnas
+    label: Columnas de opinión
+    type: collection
+    path: src/content/columnas
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: category
+        label: Categoría / etiqueta
+        type: select
+        default: Opinión
+        options:
+          creatable: true
+          values: [Opinión, Educación solidaria, Ciudadanía, Maestros, Reflexión]
+      - name: summary
+        label: Resumen corto
+        type: text
+        required: true
+        options:
+          maxlength: 280
+      - name: image
+        label: Foto destacada
+        type: image
+        options:
+          media: gonzalo
+      - name: imageAlt
+        label: Descripción de la foto (accesibilidad)
+        type: string
+      - name: draft
+        label: Borrador (no publicar)
+        type: boolean
+        default: false
+      - name: body
+        label: Texto de la columna
+        type: rich-text
+        options:
+          media: gonzalo
+
+  - name: perfil
+    label: Perfil de Gonzalo
+    type: file
+    path: src/data/perfil.json
+    format: json
+    fields:
+      - name: nombre
+        label: Nombre público (marca del blog)
+        type: string
+      - name: nombreCompleto
+        label: Nombre completo
+        type: string
+      - name: titular
+        label: Titular del blog
+        type: string
+      - name: cargo
+        label: Cargo / descripción corta
+        type: string
+      - name: foto
+        label: Foto de perfil
+        type: image
+        options:
+          media: gonzalo
+      - name: fotoAlt
+        label: Descripción de la foto
+        type: string
+      - name: biografia
+        label: Biografía corta
+        type: text
+      - name: frase
+        label: Frase favorita
+        type: string
+      - name: redes
+        label: Enlaces a redes sociales
+        type: object
+        list: true
+        fields:
+          - name: etiqueta
+            label: Nombre del enlace
+            type: string
+          - name: url
+            label: URL
+            type: string
