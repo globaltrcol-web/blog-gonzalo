@@ -1,0 +1,48 @@
+---
+import perfil from '../data/perfil.json';
+interface Props { title?: string; description?: string; image?: string; }
+const { title, description = perfil.titular, image = perfil.foto } = Astro.props;
+const fullTitle = title ? `${title} · ${perfil.nombre}` : `${perfil.nombre} · Columnas de opinión`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+  </head>
+  <body class="bg-papel text-tinta font-serif antialiased min-h-screen flex flex-col">
+    <header class="border-b border-tinta/15">
+      <div class="mx-auto max-w-3xl px-4 py-4 flex items-center justify-between gap-4">
+        <a href="/" class="text-xl sm:text-2xl font-bold tracking-tight">{perfil.nombre}</a>
+        <nav class="font-sans text-sm flex gap-4">
+          <a href="/#columnas" class="hover:text-acento">Columnas</a>
+          <a href="/#autor" class="hover:text-acento">Autor</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1"><slot /></main>
+
+    <footer class="border-t border-tinta/15 mt-16">
+      <div class="mx-auto max-w-3xl px-4 py-8 font-sans text-sm text-tinta/70 space-y-2">
+        <p class="font-serif text-base text-tinta"><strong>{perfil.nombre}</strong> · {perfil.cargo}</p>
+        <p class="italic">“{perfil.frase}”</p>
+        <p class="flex flex-wrap gap-x-4">
+          {perfil.redes.map((r) => (
+            <a href={r.url} rel="noopener" target="_blank" class="underline hover:text-acento">{r.etiqueta}</a>
+          ))}
+        </p>
+        <p>© {new Date().getFullYear()} {perfil.nombre}. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>
