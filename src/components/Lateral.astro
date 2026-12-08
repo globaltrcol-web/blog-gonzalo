@@ -5,7 +5,7 @@ interface Props { recientes: Columna[]; }
 const { recientes } = Astro.props;
 ---
 <aside class="lg:border-l lg:border-tinta/30 lg:pl-8 space-y-10">
-  <section aria-labelledby="recientes">
+  <section aria-labelledby="recientes" class="hidden lg:block">
     <h2 id="recientes" class="font-sans text-sm font-bold uppercase tracking-[.2em] border-t-4 border-rojo pt-2 pb-3 border-b border-tinta/30">Lo más reciente</h2>
     <ol class="divide-y divide-tinta/20">
       {recientes.map((c, i) => (
