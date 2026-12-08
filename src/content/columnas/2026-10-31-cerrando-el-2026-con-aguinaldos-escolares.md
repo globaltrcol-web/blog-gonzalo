@@ -1,8 +1,11 @@
 ---
 title: "Cerrando el 2026 con aguinaldos escolares"
 date: 2026-10-31
+subtitle: "211 niños de 5 y 6 años llevarán a casa un aporte para la economía familiar, ganado con su compromiso con la escuela."
 category: "Educación solidaria"
 summary: "211 aguinaldos escolares entregados a niños de 5 y 6 años por medio de 8 Maestras Geniales: el último proyecto de reconocimiento a la escolarización 2026 y los retos para 2027."
+image: "/images/ejemplos/aguinaldos.svg"
+imageAlt: "Imagen de ejemplo: aguinaldo escolar con arroz, panela y harinas (reemplazar por foto real)."
 draft: false
 ---
 

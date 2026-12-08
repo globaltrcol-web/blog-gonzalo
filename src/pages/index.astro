@@ -1,62 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import Lateral from '../components/Lateral.astro';
+import { columnasOrdenadas, fechaLarga, minutos, slugify } from '../lib/utils';
 import perfil from '../data/perfil.json';
-import { getCollection } from 'astro:content';
 
-const columnas = (await getCollection('columnas', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const fecha = (d: Date) =>
-  d.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const minutos = (txt = '') => Math.max(1, Math.round(txt.split(/\s+/).length / 200));
+const todas = await columnasOrdenadas();
+const [principal, ...resto] = todas;
 ---
 <Base>
-  <!-- Presentación del autor -->
-  <section id="autor" class="mx-auto max-w-3xl px-4 pt-10 pb-8">
-    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-      <img
-        src={perfil.foto}
-        alt={perfil.fotoAlt}
-        width="176" height="176"
-        class="h-36 w-36 sm:h-44 sm:w-44 rounded-full object-cover border border-tinta/15 shrink-0"
-        fetchpriority="high"
-      />
-      <div class="text-center sm:text-left">
-        <p class="font-sans text-xs uppercase tracking-widest text-acento">{perfil.cargo}</p>
-        <h1 class="text-3xl sm:text-4xl font-bold mt-1">{perfil.nombre}</h1>
-        <p class="mt-1 text-tinta/70 italic">{perfil.titular}</p>
-        <p class="mt-4 leading-relaxed">{perfil.biografia}</p>
-        <blockquote class="mt-4 border-l-4 border-acento pl-4 italic text-tinta/80">“{perfil.frase}”</blockquote>
-      </div>
-    </div>
-  </section>
+  <div class="mx-auto max-w-6xl px-4 py-8 grid lg:grid-cols-[minmax(0,1fr)_330px] gap-10">
+    <div>
+      {principal && (
+        <article class="pb-8 border-b-2 border-tinta">
+          {principal.data.image && (
+            <a href={`/columnas/${principal.slug}/`} tabindex="-1" aria-hidden="true">
+              <img src={principal.data.image} alt="" class="w-full aspect-[16/9] object-cover border border-tinta/10" fetchpriority="high" />
+            </a>
+          )}
+          <p class="mt-4 font-sans text-sm font-bold uppercase tracking-wider text-rojo">
+            <a href={`/categoria/${slugify(principal.data.category)}/`} class="hover:underline">{principal.data.category}</a>
+            {principal.data.ejemplo && <span class="ml-2 px-1.5 py-0.5 bg-dorado/30 text-tinta rounded normal-case tracking-normal font-semibold">Ejemplo</span>}
+          </p>
+          <h2 class="mt-1 text-3xl sm:text-5xl font-bold leading-tight">
+            <a href={`/columnas/${principal.slug}/`} class="hover:text-rojo">{principal.data.title}</a>
+          </h2>
+          {principal.data.subtitle && <p class="mt-2 text-xl sm:text-2xl italic text-tinta/80 leading-snug">{principal.data.subtitle}</p>}
+          <p class="mt-3 font-sans text-sm text-tinta/70">
+            Por <strong class="text-tinta">{perfil.nombre}</strong> · {fechaLarga(principal.data.date)} · {minutos(principal.body)} min de lectura
+          </p>
+          <p class="mt-3 text-lg leading-relaxed">{principal.data.summary}</p>
+          <a href={`/columnas/${principal.slug}/`} class="inline-block mt-4 font-sans font-bold bg-marino text-white px-5 py-2.5 hover:bg-rojo">Leer la columna completa →</a>
+        </article>
+      )}
 
-  <!-- Listado cronológico -->
-  <section id="columnas" class="mx-auto max-w-3xl px-4">
-    <h2 class="font-sans text-sm uppercase tracking-widest border-b border-tinta/15 pb-2 mb-6">Últimas columnas</h2>
-    {columnas.length === 0 && <p>Pronto publicaremos la primera columna.</p>}
-    <ul class="space-y-10">
-      {columnas.map((c) => (
-        <li>
-          <article>
-            {c.data.image && (
-              <a href={`/columnas/${c.slug}/`}>
-                <img src={c.data.image} alt={c.data.imageAlt ?? ''} loading="lazy" class="w-full h-52 sm:h-64 object-cover mb-3" />
-              </a>
-            )}
-            <p class="font-sans text-xs text-tinta/60">
-              <span class="uppercase tracking-wider text-acento">{c.data.category}</span> ·
-              <time datetime={c.data.date.toISOString()}>{fecha(c.data.date)}</time> ·
-              {minutos(c.body)} min de lectura
-            </p>
-            <h3 class="text-2xl font-bold leading-snug mt-1">
-              <a href={`/columnas/${c.slug}/`} class="hover:text-acento">{c.data.title}</a>
-            </h3>
-            <p class="mt-2 text-tinta/80 leading-relaxed">{c.data.summary}</p>
-            <a href={`/columnas/${c.slug}/`} class="inline-block mt-2 font-sans text-sm underline hover:text-acento">Leer columna →</a>
-          </article>
-        </li>
-      ))}
-    </ul>
-  </section>
+      {resto.length > 0 && (
+        <section aria-labelledby="mas">
+          <h2 id="mas" class="font-sans text-sm font-bold uppercase tracking-[.2em] pt-6 pb-2">Más columnas</h2>
+          <div class="grid sm:grid-cols-2 gap-x-8 gap-y-10 pt-2">
+            {resto.map((c) => <Tarjeta c={c} />)}
+          </div>
+        </section>
+      )}
+      {!principal && <p>Pronto publicaremos la primera columna.</p>}
+    </div>
+
+    <Lateral recientes={todas.slice(0, 6)} />
+  </div>
 </Base>
