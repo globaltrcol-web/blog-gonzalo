@@ -24,6 +24,9 @@ content:
         label: Título
         type: string
         required: true
+      - name: subtitle
+        label: Subtítulo
+        type: string
       - name: date
         label: Fecha de publicación
         type: date
@@ -49,6 +52,10 @@ content:
       - name: imageAlt
         label: Descripción de la foto (accesibilidad)
         type: string
+      - name: ejemplo
+        label: Artículo de ejemplo (muestra la etiqueta "Ejemplo")
+        type: boolean
+        default: false
       - name: draft
         label: Borrador (no publicar)
         type: boolean
@@ -66,7 +73,7 @@ content:
     format: json
     fields:
       - name: nombre
-        label: Nombre público (marca del blog)
+        label: Nombre que aparece en el banner
         type: string
       - name: nombreCompleto
         label: Nombre completo
@@ -84,6 +91,9 @@ content:
           media: gonzalo
       - name: fotoAlt
         label: Descripción de la foto
+        type: string
+      - name: fotoPosicion
+        label: Encuadre del rostro en el círculo (ej. 66% 25%)
         type: string
       - name: biografia
         label: Biografía corta
